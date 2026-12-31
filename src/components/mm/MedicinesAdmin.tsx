@@ -131,7 +131,7 @@ function MedicineEditor({ med, userId, existing, onClose }: { med: Med; userId: 
     if (s.note?.trim()) schedule["note"] = s.note.trim();
     setBusy(true);
     const now = new Date().toISOString();
-    const row = { name, also_called: m.also_called, form: m.form, tags: m.tags, default_schedule: schedule as Json, status: approve ? "approved" : "draft", updated_at: now, approved_by: approve ? userId : null, approved_at: approve ? now : null };
+    const row = { name, also_called: m.also_called, form: m.form, tags: m.tags, default_schedule: schedule as NonNullable<Json>, status: approve ? "approved" : "draft", updated_at: now, approved_by: approve ? userId : null, approved_at: approve ? now : null };
     const { error } = m.isNew ? await supabase.from("medicines").insert({ id, ...row }) : await supabase.from("medicines").update(row).eq("id", m.id);
     if (!error && m.fromSuggestion) await supabase.from("medicine_suggestions").update({ status: "added" }).eq("id", m.fromSuggestion);
     setBusy(false);
